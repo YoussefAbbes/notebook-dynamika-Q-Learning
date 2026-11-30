@@ -1,3 +1,9 @@
 .remember/
 __pycache__/
 .ipynb_checkpoints/
+
+# Local working files (not part of the repo)
+*.csv
+*.pdf
+*.pptx
+01_Data_Acquisition_Understanding*.ipynb

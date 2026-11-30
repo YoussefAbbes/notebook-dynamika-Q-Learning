@@ -15,12 +15,29 @@ A car sits in a valley and must reach the flag on the right hill. Its engine is 
 
 ## Goals
 
-| | Objective |
-|---|---|
-| **BO1 / DSO1** | Reproduce the reference paper's tabular Q-Learning results |
-| **BO2 / DSO2** | Improve discretization, hyperparameters and exploration |
-| **BO3 / DSO3** | Try Deep RL: DQN, PPO, and TD3 (continuous actions) |
-| **BO4 / DSO4** | Compare performance, stability, training time and cost |
+Four axes, each business objective paired with a data science objective:
+
+| Axis | Business objective | Data science objective |
+|---|---|---|
+| 01 | **Reproduction**: verify the paper's results | **Paper's model**: same settings, results compared |
+| 02 | **Improvement**: succeed more often, learn faster | **Optimisation**: discretization, hyperparameters, exploration |
+| 03 | **New approaches**: study other methods | **Deep RL**: DQN, PPO; TD3 for continuous actions |
+| 04 | **Comparison**: choose the best solution | **Evaluation**: performance, convergence, stability, cost |
+
+Broken down step by step (BO *k* maps to DSO *k*):
+
+| Stage | # | Business objective (BO) | Data science objective (DSO) |
+|---|---|---|---|
+| **Reproduce the paper** | 1 | Analyse the influence of future rewards | Analyse the discount factor (γ) |
+| | 2 | Analyse the influence of exploration | Analyse epsilon (ε) |
+| | 3 | Analyse the influence of learning speed | Analyse the learning rate (α) |
+| | 4 | Analyse the influence of how exploration evolves | Analyse the decay rate |
+| **Improve the agent** | 5 | Improve learning efficiency | Optimise the learning rate |
+| | 6 | Better account for future consequences | Optimise the discount factor |
+| **Raise the difficulty** | 7 | Improve exploration capacity | Optimise epsilon |
+| | 8 | Improve the progressive learning strategy | Optimise the decay rate |
+| | 9 | Explore new intelligent learning methods | Develop Deep Reinforcement Learning models |
+| **Decide** | 10 | Simulate a new environment | Evaluate and compare the solutions |
 
 Success means an average reward ≥ −110 and a success rate ≥ 90 % at evaluation (ε = 0), reported as mean ± standard deviation over several seeds.
 
@@ -30,8 +47,7 @@ Success means an average reward ≥ −110 and a success rate ≥ 90 % at evalua
 
 ## Contents
 
-- [`MountainCar_RL_QLearning.ipynb`](MountainCar_RL_QLearning.ipynb) — notebook (currently: Business Understanding)
-- [`MountainCar_RL_Cadrage_Projet.md`](MountainCar_RL_Cadrage_Projet.md) — full project framing (in French): state of the art, BO, DSO, risks
+- [`MountainCar_RL_QLearning.ipynb`](MountainCar_RL_QLearning.ipynb) — notebook (currently: Business Understanding and Data Acquisition)
 
 ## Method
 
