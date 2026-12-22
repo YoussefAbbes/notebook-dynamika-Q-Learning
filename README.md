@@ -47,7 +47,9 @@ Success means an average reward ≥ −110 and a success rate ≥ 90 % at evalua
 
 ## Contents
 
-- [`MountainCar_RL_QLearning.ipynb`](MountainCar_RL_QLearning.ipynb) — notebook (currently: Business Understanding and Data Acquisition)
+- [`MountainCar_RL_QLearning.ipynb`](MountainCar_RL_QLearning.ipynb) — notebook (currently: Business Understanding, Data Acquisition and reproduction of the paper's results)
+  - Section 3 reproduces experiments 1, 2, 3 and 5 of the paper's Table II, each against the base configuration, with 20 seeds per configuration (≈ 45 min on CPU)
+- `results_exp1_2_3_5/` — created by section 3 (git-ignored): training curves, scores per seed, figures and the summary table
 - `data/` — created when the notebook runs (git-ignored): random and heuristic transitions, episode summaries, and the paper's Table II. Fixed seeds regenerate the data exactly.
 
 ## Method
