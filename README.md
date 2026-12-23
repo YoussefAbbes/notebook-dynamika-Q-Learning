@@ -47,9 +47,11 @@ Success means an average reward ≥ −110 and a success rate ≥ 90 % at evalua
 
 ## Contents
 
-- [`MountainCar_RL_QLearning.ipynb`](MountainCar_RL_QLearning.ipynb) — notebook (currently: Business Understanding, Data Acquisition and reproduction of the paper's results)
+- [`MountainCar_RL_QLearning.ipynb`](MountainCar_RL_QLearning.ipynb) — notebook (currently: Business Understanding, Data Acquisition, reproduction of the paper's results and a DQN baseline)
   - Section 3 reproduces experiments 1, 2, 3 and 5 of the paper's Table II, each against the base configuration, with 20 seeds per configuration (≈ 45 min on CPU)
+  - Section 4 trains a Deep Q-Network with the RL-Baselines3-Zoo settings on 3 seeds (300,000 steps each) and scores the best network on 1,000 test episodes (≈ 15 min on CPU, needs PyTorch)
 - `results_exp1_2_3_5/` — created by section 3 (git-ignored): training curves, scores per seed, figures and the summary table
+- `results_dqn/` — created by section 4 (git-ignored): best networks, checkpoints, training and evaluation traces, test scores per seed
 - `data/` — created when the notebook runs (git-ignored): random and heuristic transitions, episode summaries, and the paper's Table II. Fixed seeds regenerate the data exactly.
 
 ## Method
