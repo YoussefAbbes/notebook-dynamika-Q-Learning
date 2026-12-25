@@ -1,0 +1,32 @@
+{
+  "algorithm": "Dueling Double DQN + PER + N-step",
+  "architecture": "dueling",
+  "train_seed": 20261302,
+  "training_timesteps": 500066,
+  "training_episodes": 4283,
+  "best_checkpoint_timesteps": 425034,
+  "best_validation_reward": -99.69,
+  "final_mean_reward": -97.892,
+  "final_std_reward": 7.619080416059827,
+  "success_rate": 1.0,
+  "mean_steps": 97.892,
+  "final_evaluation_episodes": 1000,
+  "final_test_seed_base": 2000000,
+  "training_seconds_this_run": 1179.5075907707214,
+  "best_model_path": "/content/drive/MyDrive/MountainCar_Complete_Training_Project_Optimized_v2/experiments/BO4_dueling_ddqn_per_nstep/seed_20261302/best_model.pt",
+  "params": {
+    "learning_rate": 0.0007612875920114237,
+    "gamma": 0.9829715143364508,
+    "batch_size": 256,
+    "buffer_size": 50000,
+    "train_freq": 16,
+    "gradient_steps": 8,
+    "target_update_interval": 500,
+    "exploration_fraction": 0.16165211452220196,
+    "exploration_final_eps": 0.029832637825208945,
+    "n_step": 3,
+    "per_alpha": 0.4512683404640608,
+    "lr_schedule": "cosine",
+    "lr_min_frac": 0.05
+  }
+}

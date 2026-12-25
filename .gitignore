@@ -14,3 +14,15 @@ results_*/
 
 # Work in progress, not ready to commit (remove the line when it is)
 BO1_DSO1_*.ipynb
+
+# Deployment branch: the pipeline needs its saved results and models
+!Project/**/*.csv
+!Project/pipeline/worlds_page/data/
+.venv/
+.env
+*.log
+.pytest_cache/
+Project/pipeline/mlflow.db*
+Project/pipeline/mlartifacts/
+Project/pipeline/monitor.csv
+Project/pipeline/candidate_*/

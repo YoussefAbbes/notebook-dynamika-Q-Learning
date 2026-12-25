@@ -1,0 +1,58 @@
+# From the Project folder:  docker compose -f pipeline/docker-compose.yml up -d
+# With Elasticsearch and Kibana (2 GB more memory):  ELASTIC_URL=http://elasticsearch:9200 docker compose -f pipeline/docker-compose.yml --profile kibana up -d
+name: mountaincar
+x-app: &app
+  image: mountaincar-pipeline:1
+  build: { context: .., dockerfile: pipeline/Dockerfile }
+  environment:
+    MLFLOW_TRACKING_URI: http://mlflow:5000
+    PREFECT_API_URL: http://prefect:4200/api
+    ELASTIC_URL: ${ELASTIC_URL:-}
+  volumes: [ "data:/data" ]
+  mem_limit: 1500m                                      # Prefect starts a second process of about 400 MB for each run
+  restart: unless-stopped
+services:
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v3.18.1
+    command: mlflow server --host 0.0.0.0 --port 5000 --workers 1 --backend-store-uri sqlite:////mlflow/mlflow.db --artifacts-destination /mlflow/artifacts --allowed-hosts mlflow:5000,localhost:5000,127.0.0.1:5000
+    volumes: [ "mlflow:/mlflow" ]
+    ports: [ "127.0.0.1:5000:5000" ]
+    mem_limit: 1500m                                    # 700 MB was not enough: the server was killed and restarted
+    environment: [ MLFLOW_SERVER_ENABLE_JOB_EXECUTION=false, MLFLOW_DISABLE_TELEMETRY=true, DO_NOT_TRACK=1 ]
+    healthcheck: { test: [ CMD, python, -c, "import urllib.request as u; u.urlopen('http://localhost:5000/health')" ], interval: 10s, timeout: 8s, retries: 30 }
+    restart: unless-stopped
+  prefect:
+    image: prefecthq/prefect:3.9.6-python3.12
+    command: prefect server start --host 0.0.0.0
+    environment: [ PREFECT_SERVER_ANALYTICS_ENABLED=false, DO_NOT_TRACK=1 ]
+    volumes: [ "prefect:/root/.prefect" ]
+    ports: [ "127.0.0.1:4200:4200" ]
+    mem_limit: 700m
+    healthcheck: { test: [ CMD, python, -c, "import urllib.request as u; u.urlopen('http://localhost:4200/api/health')" ], interval: 10s, timeout: 8s, retries: 30 }
+    restart: unless-stopped
+  flows:
+    <<: *app
+    command: sh -c "python rl_pipeline.py import && python rl_pipeline.py serve --world varied"
+    depends_on: { mlflow: { condition: service_healthy }, prefect: { condition: service_healthy } }
+  page:
+    <<: *app
+    ports: [ "${PAGE_BIND:-127.0.0.1}:8501:8501" ]      # the only public door; the other tools stay on the machine itself
+    cpus: 2                                             # open to everybody: visitors can never take the whole machine
+    depends_on: { mlflow: { condition: service_healthy } }
+  elasticsearch:
+    profiles: [ kibana ]
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.19.0
+    environment: [ discovery.type=single-node, xpack.security.enabled=false, ES_JAVA_OPTS=-Xms512m -Xmx512m, node.store.allow_mmap=false ]
+    mem_limit: 1300m
+    restart: unless-stopped
+    volumes: [ "elastic:/usr/share/elasticsearch/data" ]
+    ports: [ "127.0.0.1:9200:9200" ]
+  kibana:
+    profiles: [ kibana ]
+    image: docker.elastic.co/kibana/kibana:8.19.0
+    environment: [ "ELASTICSEARCH_HOSTS=http://elasticsearch:9200" ]
+    mem_limit: 1200m
+    restart: unless-stopped
+    ports: [ "127.0.0.1:5601:5601" ]
+    depends_on: [ elasticsearch ]
+volumes: { data: {}, mlflow: {}, prefect: {}, elastic: {} }

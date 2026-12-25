@@ -1,0 +1,275 @@
+{
+ "environment": "MountainCar-v0",
+ "observation_description": [
+  "position",
+  "velocity"
+ ],
+ "actions": [
+  "Push left (0)",
+  "No push (1)",
+  "Push right (2)"
+ ],
+ "evaluation_policy": "Deterministic / greedy policy; no learning or parameter updates.",
+ "agents": {
+  "ppo": {
+   "name": "PPO",
+   "family": "Policy Gradient / Actor-Critic",
+   "model_type": "ppo",
+   "model_path": "assets/models/ppo.zip",
+   "vecnormalize_path": "assets/models/ppo_vecnormalize.pkl",
+   "source": "Notebook V2, seed 20261303 of 3, chosen on validation",
+   "training_parameters": {
+    "learning_rate": 0.0005531295782835603,
+    "n_steps": 32,
+    "batch_size": 64,
+    "n_epochs": 8,
+    "gamma": 0.9833336781661023,
+    "gae_lambda": 0.938046276950966,
+    "clip_range": 0.22414706761019274,
+    "ent_coef": 0.01899709707098115,
+    "vf_coef": 0.5,
+    "max_grad_norm": 0.5,
+    "lr_min_frac": 0.1
+   },
+   "reference_metrics": {
+    "reference_mean_reward": -97.664,
+    "reference_std_reward": 7.481114293410513,
+    "reference_success_rate": 1.0,
+    "reference_mean_steps": 97.664,
+    "reference_evaluation_episodes": 1000,
+    "training_seed": 20261303,
+    "best_validation_reward": -99.45
+   },
+   "note": "Mean of all seeds: -97.70"
+  },
+  "dueling": {
+   "name": "Dueling Double DQN + PER + N-step",
+   "family": "Deep RL",
+   "model_type": "dqn",
+   "model_path": "assets/models/dueling.pt",
+   "source": "Notebook V2, seed 20261301 of 3, chosen on validation",
+   "training_parameters": {
+    "learning_rate": 0.0007612875920114237,
+    "gamma": 0.9829715143364508,
+    "batch_size": 256,
+    "buffer_size": 50000,
+    "train_freq": 16,
+    "gradient_steps": 8,
+    "target_update_interval": 500,
+    "exploration_fraction": 0.16165211452220196,
+    "exploration_final_eps": 0.029832637825208945,
+    "n_step": 3,
+    "per_alpha": 0.4512683404640608,
+    "lr_schedule": "cosine",
+    "lr_min_frac": 0.05
+   },
+   "reference_metrics": {
+    "reference_mean_reward": -97.708,
+    "reference_std_reward": 7.499531917325172,
+    "reference_success_rate": 1.0,
+    "reference_mean_steps": 97.708,
+    "reference_evaluation_episodes": 1000,
+    "training_seed": 20261301,
+    "best_validation_reward": -99.54
+   },
+   "note": "Mean of all seeds: -98.27"
+  },
+  "dqn": {
+   "name": "DQN optimized (Optuna)",
+   "family": "Deep RL",
+   "model_type": "dqn",
+   "model_path": "assets/models/dqn.pt",
+   "source": "Notebook V2, seed 20261301 of 3, chosen on validation",
+   "training_parameters": {
+    "learning_rate": 0.0009456156590751609,
+    "gamma": 0.9885094899071273,
+    "batch_size": 256,
+    "buffer_size": 50000,
+    "train_freq": 16,
+    "gradient_steps": 8,
+    "target_update_interval": 1000,
+    "exploration_fraction": 0.15257180914484295,
+    "exploration_final_eps": 0.03159277131298137,
+    "n_step": 1,
+    "lr_schedule": "constant"
+   },
+   "reference_metrics": {
+    "reference_mean_reward": -97.838,
+    "reference_std_reward": 7.518396257333227,
+    "reference_success_rate": 1.0,
+    "reference_mean_steps": 97.838,
+    "reference_evaluation_episodes": 1000,
+    "training_seed": 20261301,
+    "best_validation_reward": -99.71
+   },
+   "note": "Mean of all seeds: -98.28"
+  },
+  "double_dqn": {
+   "name": "Double DQN",
+   "family": "Deep RL",
+   "model_type": "dqn",
+   "model_path": "assets/models/double_dqn.pt",
+   "source": "Notebook V2, seed 20261301 of 3, chosen on validation",
+   "training_parameters": {
+    "learning_rate": 0.0009456156590751609,
+    "gamma": 0.9885094899071273,
+    "batch_size": 256,
+    "buffer_size": 50000,
+    "train_freq": 16,
+    "gradient_steps": 8,
+    "target_update_interval": 1000,
+    "exploration_fraction": 0.15257180914484295,
+    "exploration_final_eps": 0.03159277131298137,
+    "n_step": 1,
+    "lr_schedule": "constant"
+   },
+   "reference_metrics": {
+    "reference_mean_reward": -98.549,
+    "reference_std_reward": 7.8147725283382155,
+    "reference_success_rate": 1.0,
+    "reference_mean_steps": 98.549,
+    "reference_evaluation_episodes": 1000,
+    "training_seed": 20261301,
+    "best_validation_reward": -100.53
+   },
+   "note": "Mean of all seeds: -98.91"
+  },
+  "q_reference": {
+   "name": "Q-Learning (paper settings)",
+   "family": "Tabular RL",
+   "model_type": "q_table",
+   "model_path": "assets/models/q_reference.npz",
+   "n_bins": 12,
+   "source": "Notebook V2, seed 45 of 5, chosen on validation",
+   "training_parameters": {
+    "alpha_initial": 0.008,
+    "gamma": 0.99,
+    "epsilon": 0.01,
+    "decay_horizon": 100000,
+    "alpha_min": 0.0001,
+    "epsilon_decay_episodes": 1
+   },
+   "reference_metrics": {
+    "reference_mean_reward": -100.984,
+    "reference_std_reward": 7.996479705951093,
+    "reference_success_rate": 1.0,
+    "reference_mean_steps": 100.984,
+    "reference_evaluation_episodes": 1000,
+    "training_seed": 45,
+    "best_validation_reward": -101.62
+   },
+   "note": "Mean of all seeds: -102.41"
+  },
+  "per": {
+   "name": "Double DQN + PER",
+   "family": "Deep RL",
+   "model_type": "dqn",
+   "model_path": "assets/models/per.pt",
+   "source": "Notebook V2, seed 20261303 of 3, chosen on validation",
+   "training_parameters": {
+    "learning_rate": 0.0009456156590751609,
+    "gamma": 0.9885094899071273,
+    "batch_size": 256,
+    "buffer_size": 50000,
+    "train_freq": 16,
+    "gradient_steps": 8,
+    "target_update_interval": 1000,
+    "exploration_fraction": 0.15257180914484295,
+    "exploration_final_eps": 0.03159277131298137,
+    "n_step": 1,
+    "lr_schedule": "constant"
+   },
+   "reference_metrics": {
+    "reference_mean_reward": -98.135,
+    "reference_std_reward": 7.697013642901967,
+    "reference_success_rate": 1.0,
+    "reference_mean_steps": 98.135,
+    "reference_evaluation_episodes": 1000,
+    "training_seed": 20261303,
+    "best_validation_reward": -99.95
+   },
+   "note": "Mean of all seeds: -107.46"
+  },
+  "q_learning": {
+   "name": "Q-Learning optimized (Optuna)",
+   "family": "Tabular RL",
+   "model_type": "q_table",
+   "model_path": "assets/models/q_learning.npz",
+   "n_bins": 16,
+   "source": "Notebook V2, seed 20261302 of 5, chosen on validation",
+   "training_parameters": {
+    "alpha_initial": 0.0386727600069164,
+    "gamma": 0.9837796077105728,
+    "epsilon_start": 0.46137855917727183,
+    "epsilon_min": 0.007977212545644029,
+    "epsilon_decay_episodes": 101067,
+    "decay_horizon": 90793.48039695995,
+    "alpha_min": 0.00027556153082010533
+   },
+   "reference_metrics": {
+    "reference_mean_reward": -101.678,
+    "reference_std_reward": 5.744503052076421,
+    "reference_success_rate": 1.0,
+    "reference_mean_steps": 101.678,
+    "reference_evaluation_episodes": 1000,
+    "training_seed": 20261302,
+    "best_validation_reward": -102.8
+   },
+   "note": "Mean of all seeds: -109.83"
+  },
+  "sarsa": {
+   "name": "SARSA",
+   "family": "Tabular RL",
+   "model_type": "q_table",
+   "model_path": "assets/models/sarsa.npz",
+   "n_bins": 12,
+   "source": "Notebook V2, seed 20261305 of 5, chosen on validation",
+   "training_parameters": {
+    "alpha_initial": 0.010813030384660137,
+    "alpha_min": 0.00010406438149694701,
+    "decay_horizon": 122528.31711744133,
+    "gamma": 0.9966951348394579,
+    "epsilon_start": 0.38000315519270406,
+    "epsilon_min": 0.0008808722453489098,
+    "epsilon_decay_episodes": 104887
+   },
+   "reference_metrics": {
+    "reference_mean_reward": -100.525,
+    "reference_std_reward": 9.32085045761669,
+    "reference_success_rate": 1.0,
+    "reference_mean_steps": 100.525,
+    "reference_evaluation_episodes": 1000,
+    "training_seed": 20261305,
+    "best_validation_reward": -102.68
+   },
+   "note": "Mean of all seeds: -109.49"
+  },
+  "expected_sarsa": {
+   "name": "Expected SARSA",
+   "family": "Tabular RL",
+   "model_type": "q_table",
+   "model_path": "assets/models/expected_sarsa.npz",
+   "n_bins": 12,
+   "source": "Notebook V2, seed 20261302 of 5, chosen on validation",
+   "training_parameters": {
+    "alpha_initial": 0.0037644791466817803,
+    "alpha_min": 9.380382460196268e-05,
+    "decay_horizon": 227552.67334121352,
+    "gamma": 0.9710180329749569,
+    "epsilon_start": 0.02685107353509013,
+    "epsilon_min": 0.0027949681769645234,
+    "epsilon_decay_episodes": 21090
+   },
+   "reference_metrics": {
+    "reference_mean_reward": -103.269,
+    "reference_std_reward": 8.696796724844916,
+    "reference_success_rate": 1.0,
+    "reference_mean_steps": 103.269,
+    "reference_evaluation_episodes": 1000,
+    "training_seed": 20261302,
+    "best_validation_reward": -105.35
+   },
+   "note": "Mean of all seeds: -113.76"
+  }
+ }
+}

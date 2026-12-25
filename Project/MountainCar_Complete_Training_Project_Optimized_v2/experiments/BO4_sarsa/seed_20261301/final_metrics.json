@@ -1,0 +1,22 @@
+{
+  "algorithm": "SARSA",
+  "train_seed": 20261301,
+  "episodes_trained": 200000,
+  "n_bins": 12,
+  "q_table_shape": [
+    12,
+    12,
+    3
+  ],
+  "best_checkpoint_episode": 80000,
+  "best_validation_reward": -111.38,
+  "final_mean_reward": -109.075,
+  "final_std_reward": 9.215655337701346,
+  "success_rate": 1.0,
+  "mean_steps": 109.075,
+  "final_evaluation_episodes": 1000,
+  "validation_seed_base": 1500000,
+  "test_seed_base": 2000000,
+  "training_seconds_this_run": 128.46291255950928,
+  "best_q_table_path": "/content/drive/MyDrive/MountainCar_Complete_Training_Project_Optimized_v2/experiments/BO4_sarsa/seed_20261301/best_q_table.npz"
+}

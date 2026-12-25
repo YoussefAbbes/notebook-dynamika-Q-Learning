@@ -1,0 +1,22 @@
+{
+  "algorithm": "Q-Learning optimized",
+  "train_seed": 20261304,
+  "episodes_trained": 200000,
+  "n_bins": 16,
+  "q_table_shape": [
+    16,
+    16,
+    3
+  ],
+  "best_checkpoint_episode": 80000,
+  "best_validation_reward": -128.02,
+  "final_mean_reward": -124.066,
+  "final_std_reward": 17.020321246537485,
+  "success_rate": 1.0,
+  "mean_steps": 124.066,
+  "final_evaluation_episodes": 1000,
+  "validation_seed_base": 1500000,
+  "test_seed_base": 2000000,
+  "training_seconds_this_run": 129.52920722961426,
+  "best_q_table_path": "/content/drive/MyDrive/MountainCar_Complete_Training_Project_Optimized_v2/experiments/BO3_qlearning_optimized/seed_20261304/best_q_table.npz"
+}

@@ -1,0 +1,30 @@
+{
+  "algorithm": "Double DQN",
+  "architecture": "standard",
+  "train_seed": 20261301,
+  "training_timesteps": 300017,
+  "training_episodes": 2152,
+  "best_checkpoint_timesteps": 250063,
+  "best_validation_reward": -100.53,
+  "final_mean_reward": -98.549,
+  "final_std_reward": 7.8147725283382155,
+  "success_rate": 1.0,
+  "mean_steps": 98.549,
+  "final_evaluation_episodes": 1000,
+  "final_test_seed_base": 2000000,
+  "training_seconds_this_run": 514.2724940776825,
+  "best_model_path": "/content/drive/MyDrive/MountainCar_Complete_Training_Project_Optimized_v2/experiments/BO4_double_dqn/seed_20261301/best_model.pt",
+  "params": {
+    "learning_rate": 0.0009456156590751609,
+    "gamma": 0.9885094899071273,
+    "batch_size": 256,
+    "buffer_size": 50000,
+    "train_freq": 16,
+    "gradient_steps": 8,
+    "target_update_interval": 1000,
+    "exploration_fraction": 0.15257180914484295,
+    "exploration_final_eps": 0.03159277131298137,
+    "n_step": 1,
+    "lr_schedule": "constant"
+  }
+}

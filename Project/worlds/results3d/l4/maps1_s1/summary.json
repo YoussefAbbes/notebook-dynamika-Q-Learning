@@ -1,0 +1,59 @@
+{
+  "top": 0,
+  "maps": true,
+  "seed": 1,
+  "device": "cuda",
+  "core3d_hash": "e275604421f15168",
+  "decisions": 50069504,
+  "updates": 382,
+  "elapsed_seconds": 1751.68,
+  "final_val_window": 3,
+  "final_val_success": 0.9158332943916321,
+  "final_val_steps": 215.5816650390625,
+  "final_val_flags": 0.9158332943916321,
+  "final_val_per_level": {
+    "Foothills": {
+      "success": 0.9158332943916321,
+      "steps": 215.5816650390625,
+      "flags": 0.9158332943916321
+    }
+  },
+  "best_val_success": 0.9249999523162842,
+  "best_val_steps": 214.77999877929688,
+  "early_stopped": false,
+  "last_train": {
+    "update": 382,
+    "decisions": 50069504,
+    "lr": 1.5350937600000003e-05,
+    "pg_loss": -0.0011731197591871023,
+    "v_loss": 0.03989988565444946,
+    "entropy": 0.23801745474338531,
+    "approx_kl": 0.0006186635000631213,
+    "clip_frac": 0.0050144195556640625,
+    "mean_rung": 2.94384765625,
+    "train_ep_finished": 2662,
+    "train_ep_win_rate": 0.9507888805409467,
+    "rollout_ms": 1408.8275100002647,
+    "world_ms": NaN,
+    "act_ms": NaN,
+    "learn_ms": 3038.2379940001556,
+    "decisions_per_s": 29473.818157635036
+  },
+  "last_eval": {
+    "decisions": 50069504,
+    "update": 382,
+    "mean_success": 0.9249999523162842,
+    "mean_steps": 214.77999877929688,
+    "mean_flags": 0.9249999523162842,
+    "eval_seconds": 2.301,
+    "per_level": {
+      "Foothills": {
+        "success": 0.9249999523162842,
+        "steps": 214.77999877929688,
+        "flags": 0.9249999523162842
+      }
+    }
+  },
+  "best_checkpoint": "/content/runs_3d/maps1_s1/best.pt",
+  "latest_checkpoint": "/content/runs_3d/maps1_s1/latest.pt"
+}

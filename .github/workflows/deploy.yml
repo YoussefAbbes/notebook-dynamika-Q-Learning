@@ -1,0 +1,45 @@
+name: test and deploy
+# 1. tests on a GitHub machine   2. only if they pass: build and restart on the project server, check it, step back if it fails
+on:
+  push: { branches: [deployment] }
+permissions: { contents: read }
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip, cache-dependency-path: Project/pipeline/requirements.txt }
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -r Project/pipeline/requirements.txt
+      - run: python test_track2d.py
+        working-directory: Project/worlds
+      - run: python -m pytest -q
+        working-directory: Project/pipeline
+  deploy:
+    needs: tests
+    if: github.repository == 'YoussefAbbes/notebook-dynamika-Q-Learning'
+    runs-on: [self-hosted, m1-public]
+    timeout-minutes: 40
+    concurrency: { group: m1, cancel-in-progress: false }
+    env: { PAGE_BIND: 0.0.0.0 }
+    defaults: { run: { working-directory: Project/pipeline } }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Keep the running version
+        run: docker tag mountaincar-pipeline:1 mountaincar-pipeline:previous
+      - name: Build
+        run: for i in 1 2 3; do docker compose build flows && exit 0; echo "build $i failed, trying again"; sleep 20; done; exit 1
+      - name: Restart with the new version
+        run: docker compose up -d
+      - name: Check the pipeline and the page
+        run: |
+          for i in $(seq 40); do curl -fs http://localhost:8501/_stcore/health && break; sleep 3; done
+          curl -fs http://localhost:8501/_stcore/health
+          docker compose exec -T flows python -c "import rl_pipeline as p; v = p.client().get_model_version_by_alias(p.MODEL, 'champion'); print('champion: version', v.version)" < /dev/null
+      - name: Step back
+        if: failure()
+        run: |
+          docker tag mountaincar-pipeline:previous mountaincar-pipeline:1
+          docker compose up -d

@@ -1,0 +1,28 @@
+{
+  "algorithm": "PPO",
+  "train_seed": 20261303,
+  "training_timesteps": 400384,
+  "best_validation_reward": -99.45,
+  "final_mean_reward": -97.664,
+  "final_std_reward": 7.481114293410513,
+  "success_rate": 1.0,
+  "mean_steps": 97.664,
+  "final_evaluation_episodes": 1000,
+  "final_test_seed_base": 2000000,
+  "training_seconds_this_run": 241.84322500228882,
+  "best_model_path": "/content/drive/MyDrive/MountainCar_Complete_Training_Project_Optimized_v2/experiments/BO4_ppo/seed_20261303/best_model.zip",
+  "best_vecnormalize_path": "/content/drive/MyDrive/MountainCar_Complete_Training_Project_Optimized_v2/experiments/BO4_ppo/seed_20261303/best_vecnormalize.pkl",
+  "params": {
+    "learning_rate": 0.0005531295782835603,
+    "n_steps": 32,
+    "batch_size": 64,
+    "n_epochs": 8,
+    "gamma": 0.9833336781661023,
+    "gae_lambda": 0.938046276950966,
+    "clip_range": 0.22414706761019274,
+    "ent_coef": 0.01899709707098115,
+    "vf_coef": 0.5,
+    "max_grad_norm": 0.5,
+    "lr_min_frac": 0.1
+  }
+}

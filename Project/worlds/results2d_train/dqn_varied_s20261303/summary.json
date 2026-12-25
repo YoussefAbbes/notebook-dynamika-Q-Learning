@@ -1,0 +1,120 @@
+{
+  "algorithm": "DQN optimized (2D varied)",
+  "tracks": "varied",
+  "double_dqn": false,
+  "seed": 20261303,
+  "gamma": 0.995,
+  "lr": 0.00025,
+  "init_dir": "/content/work2d/v2_init/dqn_optimized/seed_20261303",
+  "timesteps": 2000000,
+  "episodes": 5921,
+  "elapsed_seconds": 6700.1,
+  "init_val": {
+    "mean_success": 1.0,
+    "mean_steps": 340.13824999999997,
+    "mean_vs_planner": 1.6956939667950082,
+    "per_level": {
+      "Stepping up": {
+        "level": 1,
+        "success": 1.0,
+        "next_flag": 1.0,
+        "steps": 252.885,
+        "vs_planner": 1.4355873535428578
+      },
+      "Steep faces": {
+        "level": 2,
+        "success": 1.0,
+        "next_flag": 1.0,
+        "steps": 342.254,
+        "vs_planner": 1.8107774693426772
+      },
+      "Mud hollows": {
+        "level": 3,
+        "success": 1.0,
+        "next_flag": 1.0,
+        "steps": 351.912,
+        "vs_planner": 1.5758869823859327
+      },
+      "Ice climbs": {
+        "level": 4,
+        "success": 1.0,
+        "next_flag": 1.0,
+        "steps": 413.502,
+        "vs_planner": 1.9605240619085647
+      }
+    }
+  },
+  "best_step": 600000,
+  "best_val": {
+    "mean_success": 1.0,
+    "mean_steps": 267.018125,
+    "mean_vs_planner": 1.294321858501201,
+    "per_level": {
+      "Stepping up": {
+        "level": 1,
+        "success": 1.0,
+        "next_flag": 1.0,
+        "steps": 206.4025,
+        "vs_planner": 1.1571679659721767
+      },
+      "Steep faces": {
+        "level": 2,
+        "success": 1.0,
+        "next_flag": 1.0,
+        "steps": 244.458,
+        "vs_planner": 1.2187052824383768
+      },
+      "Mud hollows": {
+        "level": 3,
+        "success": 1.0,
+        "next_flag": 1.0,
+        "steps": 287.144,
+        "vs_planner": 1.2707721840384998
+      },
+      "Ice climbs": {
+        "level": 4,
+        "success": 1.0,
+        "next_flag": 1.0,
+        "steps": 330.068,
+        "vs_planner": 1.5306420015557505
+      }
+    }
+  },
+  "last_val": {
+    "mean_success": 1.0,
+    "mean_steps": 313.87649999999996,
+    "mean_vs_planner": 1.5491311181480694,
+    "per_level": {
+      "Stepping up": {
+        "level": 1,
+        "success": 1.0,
+        "next_flag": 1.0,
+        "steps": 265.99,
+        "vs_planner": 1.5645209371702824
+      },
+      "Steep faces": {
+        "level": 2,
+        "success": 1.0,
+        "next_flag": 1.0,
+        "steps": 296.322,
+        "vs_planner": 1.508698380533338
+      },
+      "Mud hollows": {
+        "level": 3,
+        "success": 1.0,
+        "next_flag": 1.0,
+        "steps": 345.78,
+        "vs_planner": 1.5414773634503471
+      },
+      "Ice climbs": {
+        "level": 4,
+        "success": 1.0,
+        "next_flag": 1.0,
+        "steps": 347.414,
+        "vs_planner": 1.5818277914383103
+      }
+    }
+  },
+  "best_model_path": "/content/runs_2d/dqn_varied_s20261303/best_model.pt",
+  "last_model_path": "/content/runs_2d/dqn_varied_s20261303/last_model.pt"
+}

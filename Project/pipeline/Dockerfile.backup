@@ -1,0 +1,11 @@
+# The whole demo in ONE container, without any other server and without internet: page, models, a small MLflow database, the story already played.
+#   docker build -f pipeline/Dockerfile.backup -t mountaincar-backup:1 pipeline        (needs the image mountaincar-pipeline:1)
+#   docker run -d --name mountaincar -p 8501:8501 mountaincar-backup:1                 -> http://localhost:8501
+# Play it live:   docker exec mountaincar python rl_pipeline.py reset
+#                 docker exec mountaincar python rl_pipeline.py monitor --world original
+#                 docker exec mountaincar python rl_pipeline.py loop --world varied
+# Take it to another machine:   docker save mountaincar-backup:1 | gzip > mountaincar-backup.tar.gz      there: docker load < mountaincar-backup.tar.gz
+FROM mountaincar-pipeline:1
+ENV PIPELINE_DATA=/home/rl/demo
+# prepared without Prefect: its temporary server would only slow the build down
+RUN mkdir -p /home/rl/demo && python -c "import rl_pipeline as p; p.import_runs.fn(); p.watch.fn('original'); p.watch.fn('varied'); assert p.check_and_switch.fn(str(p.STORED), 'stored')['accepted']; p.watch.fn('varied')"
