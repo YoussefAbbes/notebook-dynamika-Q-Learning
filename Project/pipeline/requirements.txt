@@ -1,7 +1,7 @@
 prefect==3.9.6
 mlflow==3.18.1
 stable-baselines3==2.9.2
-gymnasium==1.4.0
+gymnasium[classic-control]==1.4.0
 numba==0.64.0
 streamlit>=1.56,<2
 plotly>=5.20
