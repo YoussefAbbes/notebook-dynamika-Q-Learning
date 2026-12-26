@@ -40,7 +40,13 @@
     "training_seed": 20261303,
     "best_validation_reward": -99.45
    },
-   "note": "Mean of all seeds: -97.70"
+   "note": "Mean of all seeds: -97.70",
+   "all_trainings": {
+    "folder": "BO4_ppo",
+    "count": 3,
+    "mean_reward": -97.699,
+    "std_reward": 0.03
+   }
   },
   "dueling": {
    "name": "Dueling Double DQN + PER + N-step",
@@ -72,7 +78,13 @@
     "training_seed": 20261301,
     "best_validation_reward": -99.54
    },
-   "note": "Mean of all seeds: -98.27"
+   "note": "Mean of all seeds: -98.27",
+   "all_trainings": {
+    "folder": "BO4_dueling_ddqn_per_nstep",
+    "count": 3,
+    "mean_reward": -98.273,
+    "std_reward": 0.824
+   }
   },
   "dqn": {
    "name": "DQN optimized (Optuna)",
@@ -102,7 +114,13 @@
     "training_seed": 20261301,
     "best_validation_reward": -99.71
    },
-   "note": "Mean of all seeds: -98.28"
+   "note": "Mean of all seeds: -98.28",
+   "all_trainings": {
+    "folder": "BO4_dqn_optimized",
+    "count": 3,
+    "mean_reward": -98.279,
+    "std_reward": 0.463
+   }
   },
   "double_dqn": {
    "name": "Double DQN",
@@ -132,7 +150,13 @@
     "training_seed": 20261301,
     "best_validation_reward": -100.53
    },
-   "note": "Mean of all seeds: -98.91"
+   "note": "Mean of all seeds: -98.91",
+   "all_trainings": {
+    "folder": "BO4_double_dqn",
+    "count": 3,
+    "mean_reward": -98.909,
+    "std_reward": 0.469
+   }
   },
   "q_reference": {
    "name": "Q-Learning (paper settings)",
@@ -158,7 +182,13 @@
     "training_seed": 45,
     "best_validation_reward": -101.62
    },
-   "note": "Mean of all seeds: -102.41"
+   "note": "Mean of all seeds: -102.41",
+   "all_trainings": {
+    "folder": "BO1_paper_qlearning",
+    "count": 5,
+    "mean_reward": -102.414,
+    "std_reward": 1.928
+   }
   },
   "per": {
    "name": "Double DQN + PER",
@@ -188,7 +218,13 @@
     "training_seed": 20261303,
     "best_validation_reward": -99.95
    },
-   "note": "Mean of all seeds: -107.46"
+   "note": "Mean of all seeds: -107.46",
+   "all_trainings": {
+    "folder": "BO4_double_dqn_per",
+    "count": 3,
+    "mean_reward": -107.461,
+    "std_reward": 15.732
+   }
   },
   "q_learning": {
    "name": "Q-Learning optimized (Optuna)",
@@ -215,7 +251,13 @@
     "training_seed": 20261302,
     "best_validation_reward": -102.8
    },
-   "note": "Mean of all seeds: -109.83"
+   "note": "Mean of all seeds: -109.83",
+   "all_trainings": {
+    "folder": "BO3_qlearning_optimized",
+    "count": 5,
+    "mean_reward": -109.829,
+    "std_reward": 9.129
+   }
   },
   "sarsa": {
    "name": "SARSA",
@@ -242,7 +284,13 @@
     "training_seed": 20261305,
     "best_validation_reward": -102.68
    },
-   "note": "Mean of all seeds: -109.49"
+   "note": "Mean of all seeds: -109.49",
+   "all_trainings": {
+    "folder": "BO4_sarsa",
+    "count": 5,
+    "mean_reward": -109.487,
+    "std_reward": 13.906
+   }
   },
   "expected_sarsa": {
    "name": "Expected SARSA",
@@ -269,7 +317,13 @@
     "training_seed": 20261302,
     "best_validation_reward": -105.35
    },
-   "note": "Mean of all seeds: -113.76"
+   "note": "Mean of all seeds: -113.76",
+   "all_trainings": {
+    "folder": "BO4_expected_sarsa",
+    "count": 5,
+    "mean_reward": -113.76,
+    "std_reward": 15.476
+   }
   }
  }
 }

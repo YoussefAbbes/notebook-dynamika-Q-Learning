@@ -440,7 +440,8 @@ if errors:
         st.json(errors)
 
 st.markdown('<div class="section-kicker">Model library</div>', unsafe_allow_html=True)
-st.caption(f"{len(agents)} saved policies of the V2 notebook · reference metrics on its 1,000 test starts")
+st.caption("Large number: average of all trainings of the method, as in the notebook. "
+           "Best model: the training chosen on validation starts; it is the one that drives on this page. All on 1,000 test starts.")
 model_columns = st.columns(3)
 for index, (key, spec) in enumerate(agents.items()):
     reference = spec.get("reference_metrics", {})
@@ -450,6 +451,7 @@ for index, (key, spec) in enumerate(agents.items()):
     success_text = f"{reference_success:.0%}" if reference_success is not None else "—"
     reference_steps = reference.get("reference_mean_steps")
     steps_text = f"{reference_steps:.1f}" if reference_steps is not None else "—"
+    trainings = spec["all_trainings"]
     model_type = spec["model_type"]
     model_badge = {
         "q_table": "Q",
@@ -467,8 +469,9 @@ for index, (key, spec) in enumerate(agents.items()):
         f'<span class="model-family">{escape(spec["family"])}</span>'
         f'<span class="model-ready">PRE-TRAINED</span></div>'
         f'<div class="model-name">{escape(spec["name"])}</div>'
-        f'<div class="model-score"><strong>{reference_text}</strong>'
-        f'<span>REFERENCE AVG REWARD</span></div>'
+        f'<div class="model-score"><strong>{trainings["mean_reward"]:.2f}</strong>'
+        f'<span>± {trainings["std_reward"]:.2f} · AVERAGE OF {trainings["count"]} TRAININGS</span></div>'
+        f'<div class="model-stats"><span>BEST MODEL, USED HERE<b>{reference_text}</b></span></div>'
         f'<div class="model-stats"><span>SUCCESS RATE<b>{success_text}</b></span>'
         f'<span>AVG STEPS<b>{steps_text}</b></span></div>'
         f'<div class="model-meta">{escape(architecture)}</div></div>',
