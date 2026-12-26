@@ -5,7 +5,8 @@
 #                 docker exec mountaincar python rl_pipeline.py monitor --world original
 #                 docker exec mountaincar python rl_pipeline.py loop --world varied
 # Take it to another machine:   docker save mountaincar-backup:1 | gzip > mountaincar-backup.tar.gz      there: docker load < mountaincar-backup.tar.gz
-FROM mountaincar-pipeline:1
+ARG BASE=mountaincar-pipeline:1
+FROM ${BASE}
 ENV PIPELINE_DATA=/home/rl/demo
 # prepared without Prefect: its temporary server would only slow the build down
 RUN mkdir -p /home/rl/demo && python -c "import rl_pipeline as p; p.import_runs.fn(); p.watch.fn('original'); p.watch.fn('varied'); assert p.check_and_switch.fn(str(p.STORED), 'stored')['accepted']; p.watch.fn('varied')"

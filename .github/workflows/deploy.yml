@@ -43,3 +43,14 @@ jobs:
         run: |
           docker tag mountaincar-pipeline:previous mountaincar-pipeline:1
           docker compose up -d
+  laptop:                                # second worker: the offline copy for the demo, only while the switch LAPTOP is "on"
+    needs: tests                         # not "deploy": it also has to work while the project server is down
+    if: github.repository == 'YoussefAbbes/notebook-dynamika-Q-Learning' && vars.LAPTOP == 'on'
+    runs-on: [self-hosted, laptop-backup]
+    timeout-minutes: 40
+    concurrency: { group: laptop, cancel-in-progress: false }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build, play the demo without network, replace the copy
+        shell: bash
+        run: bash Project/pipeline/update_backup.sh
