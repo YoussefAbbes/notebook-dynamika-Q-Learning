@@ -41,6 +41,7 @@ def test_whole_loop(tmp_path, monkeypatch):
     assert not same["accepted"] and int(p.champion(p.client())[0].version) == 1
     new = p.check_and_switch.fn(str(p.STORED), "test")
     assert new["accepted"] and int(p.champion(p.client())[0].version) == int(new["version"])
+    assert p.import_runs.fn() == 0 and int(p.champion(p.client())[0].version) == int(new["version"]), "a restart or an update keeps the champion"
     assert p.watch.fn("varied")["alarm"] is False
     p.reset()
     assert int(p.champion(p.client())[0].version) == 1 and not (tmp_path / "monitor.csv").exists() and list(tmp_path.glob("monitor_*.csv"))

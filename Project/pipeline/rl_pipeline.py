@@ -41,7 +41,7 @@ MODEL, FIRST, STORED = "mountaincar-driver", HERE / "models/ppo_v2_s20261301", W
 WORLD = {"original": (0,), "varied": (1, 2, 3, 4)}      # the world the champion drives in; levels 5 and 6 stay a final test
 ALARM, EPISODES, MONITOR_SEEDS = 1.30, 40, 20_000       # steps / best possible steps, mean of 40 episodes, on tracks nobody trained or chose on; measured in calibrate_alarm.py
 VAL_CACHE = HERE / "validation_best_steps.npz"
-MARGIN, LEVEL_LOSS = -1., .05                           # a new champion must be better by 0.03 and lose at most 0.05 on any level
+MARGIN, LEVEL_LOSS = .03, .05                           # a new champion must be better by 0.03 and lose at most 0.05 on any level
 
 
 def client():
